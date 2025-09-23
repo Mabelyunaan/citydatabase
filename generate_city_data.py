@@ -110,5 +110,4 @@ if __name__ == '__main__':
     gen_stops(os.path.join(OUT, 'stops.csv'))
     gen_routes(os.path.join(OUT, 'routes.csv'), os.path.join(OUT, 'route_stops.csv'))
     gen_events(os.path.join(OUT, 'events.csv'))
-    gen_accounts_and_readings(os.path.join(OUT, 'utility_accounts.csv'), os.path.join(OUT, 'utility_readings.csv'))
-    print("Data generation complete in ./data")
+    gen_accounts_and_readings(os.path.join(OUT, 'utility_accounts.csv'), os.path.join(OUT, 'utility_readi
