@@ -1,4 +1,4 @@
-Faker==37.8.0
+pip Faker==37.8.0
 mysql-connector-python==9.4.0
 numpy==2.3.3
 pandas==2.3.2

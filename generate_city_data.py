@@ -8,8 +8,8 @@ fake = Faker()
 OUT = 'data'
 os.makedirs(OUT, exist_ok=True)
 
-# Config: adjust sizes depending on your laptop
-N_CITIZENS = 20000        # change to 100k+ if you have resources
+# Config
+N_CITIZENS = 20000        
 N_ADDRESSES = 30000
 N_FACILITIES = 3000
 N_STOPS = 3000
@@ -33,11 +33,9 @@ def gen_addresses(path):
         w = csv.writer(f)
         w.writerow(['citizen_id','street','city','state','postal_code','latitude','longitude'])
         for _ in tqdm(range(N_ADDRESSES), desc='addresses'):
-            # randomly link to some citizens (or leave null)
             citizen_id = random.randint(1, N_CITIZENS) if random.random() < 0.6 else ''
-            # make coordinates inside an example bbox (change to your city if desired)
-            lat = round(6.5244 + random.uniform(-0.1, 0.1), 6)   # example center Lagos ~6.5244
-            lon = round(3.3792 + random.uniform(-0.1, 0.1), 6)   # example
+            lat = round(6.5244 + random.uniform(-0.1, 0.1), 6)   
+            lon = round(3.3792 + random.uniform(-0.1, 0.1), 6)   
             w.writerow([citizen_id, fake.street_address(), fake.city(), fake.state(), fake.postcode(), lat, lon])
 
 def gen_facilities(path):
@@ -110,4 +108,5 @@ if __name__ == '__main__':
     gen_stops(os.path.join(OUT, 'stops.csv'))
     gen_routes(os.path.join(OUT, 'routes.csv'), os.path.join(OUT, 'route_stops.csv'))
     gen_events(os.path.join(OUT, 'events.csv'))
-    gen_accounts_and_readings(os.path.join(OUT, 'utility_accounts.csv'), os.path.join(OUT, 'utility_readi
+    gen_accounts_and_readings(os.path.join(OUT, 'utility_accounts.csv'), os.path.join(OUT, 'utility_readings.csv'))
+    print("Data generation complete in ./data")
